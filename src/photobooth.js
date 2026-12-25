@@ -26,50 +26,23 @@ export function captureFrame(video) {
 }
 
 /* Combine four photos into one strip */
-export async function makePhotoStrip(photos) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 720;
-    canvas.height = 2200;
+export function makePhotoStrip(canvas, photos, color, frames = []) {
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#f3a3bf";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "white";
+    const [r,g,b] = color.slice(1).match(/../g).map(hex => parseInt(hex,16));
+    const ink = (299*r + 587*g + 114*b) / 1000 > 145 ? "#30252b" : "#ffffff";
+    ctx.fillStyle = color;
+    ctx.fillRect(0,0,720,2200);
+    ctx.fillStyle = ink;
     ctx.textAlign = "center";
     ctx.font = "bold 46px Georgia";
-    ctx.fillText("LifeInFour", 360, 70);
-
-    for (let i = 0; i < photos.length; i++) {
-        const img = new Image();
-        img.src = photos[i];
-        await img.decode();
-
-        const x = 40;
-        const y = 110 + i * 502;
-        const width = 640;
-        const height = 480;
-
-        // White border
-        ctx.fillStyle = "white";
-        ctx.fillRect(35, y - 5, 650, 490);
-        // Crop the image without stretching
-        const scale = Math.max(
-            width / img.width,
-            height / img.height
-        );
-        const cropWidth = width / scale;
-        const cropHeight = height / scale;
-        const cropX = (img.width - cropWidth) / 2;
-        const cropY = (img.height - cropHeight) / 2;
-
-        ctx.drawImage(
-            img,
-            cropX, cropY, cropWidth, cropHeight,
-            x, y, width, height
-        );
-    }
-    ctx.fillStyle = "white";
+    ctx.fillText("LifeInFour",360,70);
     ctx.font = "26px Georgia";
-    ctx.fillText("little moments", 360, 2150);
-    return canvas.toDataURL("image/png");
+    ctx.fillText("little moments",360,2150);
+    photos.forEach((photo,i) => {
+        const y = 110 + i * 502;
+        ctx.fillStyle = "white";
+        ctx.fillRect(35,y-5,650,490);
+        ctx.drawImage(photo,40,y,640,480);
+        if (frames[i]) ctx.drawImage(frames[i],40,y,640,480);
+    });
 }

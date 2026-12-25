@@ -170,19 +170,13 @@ button.secondary {
     background: #fff9fc;
     border-radius: 26px;
     text-align: center;
-    max-width: 540px;
+    max-width: 700px;
     margin: 25px auto;
     padding: 28px;
 }
 
 .result h2 {
     color: #c41e60;
-}
-.result img {
-    display: block;
-    width: 100%;
-    max-width: 260px;
-    margin: 20px auto;
 }
 .result button {
     background: #f3a3bf;
@@ -212,3 +206,81 @@ footer {
     .camera-box {  border-radius: 25px;}
     .mini-gallery {grid-template-columns: repeat(4, 1fr);}
 }
+
+.auto,.custom {
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:14px; font-weight:bold; color:#98214e; cursor:pointer;
+}
+.auto {padding:8px 12px}
+.auto input {
+    appearance:none; margin:0; padding:3px; width:42px; height:24px;
+    border-radius:20px; background:#ad93a0; cursor:pointer;
+}
+.auto input::before {
+    content:""; display:block; width:18px; height:18px;
+    background:white; border-radius:50%; transition:transform .18s;
+}
+.auto input:checked {background:#c41e60}
+.auto input:checked::before {transform:translateX(18px)}
+.editor {display:grid; grid-template-columns:1fr 244px; align-items:start; gap:20px}
+#photoStrip {display:block; width:min(100%,210px,24vh); margin:0 auto 16px; box-shadow:0 5px 20px #58142b22}
+.editor aside {background:white; border:1px solid #f3dce6; border-radius:18px; padding:16px; text-align:left; position:sticky; top:16px}
+.editor h3 {margin:0 0 14px; font: bold 21px Georgia; color:#98214e}
+#palette {display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
+#palette button {padding:0; aspect-ratio:1; border-radius:6px; border:1px solid #32152712}
+#palette button:hover {transform:scale(1.08)}
+#palette [aria-pressed=true] {outline:2px solid #98214e; outline-offset:1px}
+.custom {margin-top:16px}
+.custom input {width:34px;height:32px; padding:0; background:none; border:none; cursor:pointer}
+#downloadButton {background:#ae2056}
+#retakeResultButton {background:#fbe1ec;color:#902149}
+@media(max-width:650px){
+    .result {padding:14px}
+    .editor {grid-template-columns:1fr;gap:14px}
+    .editor aside {position:static;width:min(100%,320px);margin:auto}
+    #photoStrip {width:min(135px,40vw)}
+    .editor .buttons button {padding:12px}
+}
+
+.tools {display:grid; gap:16px; min-width:0}
+.tools aside {position:static}
+#photoStrip {touch-action:none;cursor:grab}
+#photoStrip:active {cursor:grabbing}
+#emojis {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#emojis button {
+    background:#fff6fa; color:#30252b; font:21px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    padding:0; min-height:32px; border-radius:8px; display:grid; place-items:center;
+}
+#emojis button:hover {background:#fbe1ec; transform:scale(1.12)}
+.stickers p {font-size:12px;margin:12px 0;color:#704658}
+.stickers > button {padding:8px 14px;color:#98214e;background:#fbe1ec}
+@media(max-width:650px){
+    .tools {justify-items:center}
+    .stickers {grid-row:1}
+    #emojis button {min-height:36px}
+}
+
+#frames {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#frames button {padding:0;border-radius:6px;overflow:hidden;background:#fff6fa;color:#902149;border:1px solid #f3dce6}
+#frames canvas {display:block;width:100%;background:white}
+#frames button[aria-pressed=true] {outline:2px solid #98214e;outline-offset:1px}
+#frames button:hover {border-color:#98214e}
+@media(min-width:651px){
+    .editor > div:first-child {position:sticky;top:12px}
+}
+@media(max-width:650px){
+    .frames {grid-row:1}
+    .stickers {grid-row:2}
+}
+
+.strip-wrap {position:relative;width:min(100%,210px,24vh);margin:0 auto 16px}
+.strip-wrap #photoStrip {width:100%;margin:0;cursor:pointer}
+#selection {
+    position:absolute;left:5.5556%;width:88.8889%;height:21.8182%;
+    pointer-events:none;box-shadow:0 0 0 1px white,0 0 0 3px #ac194f;
+}
+#targets {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#targets button {padding:10px 0;background:#fff0f5;color:#98214e}
+#targets button[aria-pressed=true] {background:#ae2056;color:white}
+#editing {font-size:13px;color:#704658;margin:10px 0}
+@media(max-width:650px){.strip-wrap {width:min(135px,40vw)}}

@@ -32,11 +32,11 @@
                     </div>
                     <div class="countdown" id="countdown" hidden></div>
                 </div>
-                <p class="status" id="status">Click Start Camera to begin.</p>
+                <p class="status" role="status" id="status">Click Start Camera to begin.</p>
                 <div class="buttons">
                     <button id="startButton">Start Camera</button>
                     <button id="photoButton" disabled>Take Photo</button>
-                    <button id="retakeButton" class="secondary" disabled>Retake All</button>
+                    <label class="auto"><input id="auto" type="checkbox" role="switch">Auto Shoot</label>
                 </div>
             </div>
         </section>
@@ -44,10 +44,36 @@
         <!-- Photo strip -->
         <section class="result" id="result" hidden>
             <h2>Your moments</h2>
-            <img id="photoStrip" alt="Your photo strip">
+            <div class="editor">
+              <div>
+                <div class="strip-wrap"><canvas id="photoStrip" width="720" height="2200" aria-label="Your four photos"></canvas><span id="selection" aria-hidden="true"></span></div>
             <div class="buttons">
-                <button id="downloadButton">Download PNG</button>
+                <button id="downloadButton">Save Photo</button>
                 <button id="retakeResultButton" class="secondary"> Retake All </button>
+                </div>
+              </div>
+              <div class="tools">
+              <aside class="frames">
+                <h3>Frames</h3>
+                <div id="targets" role="group" aria-label="Choose a photo">
+                  <button>1</button><button>2</button><button>3</button><button>4</button>
+                </div>
+                <p id="editing" aria-live="polite"></p>
+                <div id="frames"></div>
+              </aside>
+              <aside>
+                <h3>Strip color</h3>
+                <div id="palette"></div>
+                <label class="custom"><input type="color" id="color" value="#f3a3bf"> More colors</label>
+              </aside>
+              <aside class="stickers">
+                <h3>Stickers</h3>
+                <div id="emojis"></div>
+                <p>Tap to add, then drag on the strip.</p>
+                <button id="undoSticker" disabled>Undo</button>
+                <button id="clearStickers" disabled>Clear all</button>
+              </aside>
+              </div>
             </div>
         </section>
         <footer>LifeInFour - By Camille Phan</footer>
