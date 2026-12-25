@@ -284,3 +284,38 @@ footer {
 #targets button[aria-pressed=true] {background:#ae2056;color:white}
 #editing {font-size:13px;color:#704658;margin:10px 0}
 @media(max-width:650px){.strip-wrap {width:min(135px,40vw)}}
+
+#aboutButton {
+    position:fixed;
+    z-index:2;
+    bottom:calc(24px + env(safe-area-inset-bottom));
+    right:clamp(20px, 4vw, 72px);
+    background:#ffffffed;
+    color:#a31c51;
+    font:600 15px 'DM Sans', sans-serif;
+    box-shadow:0 4px 18px #75284d1a;
+}
+#aboutButton:hover {background:#fff0f5}
+#aboutDialog {
+    width:min(460px,92vw);
+    max-height:85svh;
+    padding:clamp(22px,5vw,34px);
+    border:0;
+    border-radius:26px;
+    color:#382831;
+    background:#fffafd;
+    box-shadow:0 18px 65px #63234136;
+    line-height:1.55;
+}
+#aboutDialog::backdrop {background:#40162c55;backdrop-filter:blur(5px)}
+#aboutDialog h2 {font: bold 26px 'Playfair Display',Georgia,serif;margin:0 36px 18px 0;color:#aa2055}
+#aboutDialog h3 {font-size:17px;color:#a31c51;margin:20px 0 6px}
+#aboutDialog p {margin:0 0 14px}
+#aboutDialog .about-note {font-size:13px;color:#684f5a;border-top:1px solid #efd8e3;padding-top:14px;margin:0}
+#aboutDialog form {position:absolute;right:14px;top:14px}
+#aboutDialog button {width:36px;height:36px;padding:0;background:#fce5ef;font-size:22px}
+body:has(#aboutDialog[open]) {overflow:hidden}
+@media(max-width:1160px) {
+    #aboutButton {position:relative;display:block;margin:0 20px 18px auto;right:auto;bottom:auto}
+    .page-shell {margin-bottom:16px}
+}

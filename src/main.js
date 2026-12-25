@@ -290,3 +290,13 @@ document.addEventListener("visibilitychange", () => {
     }
 });
 refresh();
+
+const aboutDialog = document.querySelector("#aboutDialog");
+document.querySelector("#aboutButton").onclick = () => {
+    if (busy) {
+        session++;
+        countdown.hidden = true;
+        status.textContent = "Shoot paused. Press the photo button to continue.";
+    }
+    aboutDialog.showModal();
+};

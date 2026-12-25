@@ -78,6 +78,16 @@
         </section>
         <footer>LifeInFour - By Camille Phan</footer>
     </main>
+    <button id="aboutButton" type="button" aria-haspopup="dialog" aria-controls="aboutDialog">About Us</button>
+    <dialog id="aboutDialog" aria-labelledby="aboutHeading">
+        <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+        <h2 id="aboutHeading">About LifeInFour</h2>
+        <p>Created by Camille Phan, LifeInFour is an online photo booth where you can take four photos, decorate your strip and save it. No account needed.</p>
+        <h3>Your photos stay on your device</h3>
+        <p>LifeInFour creates your strip in your browser. We don’t upload your photos or keep a copy on a server. The camera uses video only, without microphone access.</p>
+        <p>Choose <strong>Save Photo</strong> to download or share your strip. <strong>Retake All</strong> clears the current photos from the booth. Copies you’ve saved or shared are unaffected.</p>
+        <p class="about-note">Our hosting provider and Google Fonts may receive technical information such as your IP address when the page loads.</p>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>
